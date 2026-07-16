@@ -1,0 +1,68 @@
+ /* 全体のベース設定 */
+        body { font-family: sans-serif; margin: 0; padding: 80px 20px 80px 20px; background-color: #f8f5f0; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; }
+        
+        /* 固定ヘッダーバー */
+        .header-bar { position: fixed; top: 0; left: 0; width: 100%; background-color: white; border-bottom: 2px solid #5c4033; padding: 10px 20px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; z-index: 90; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .header-bar h1 { color: #5c4033; margin: 0; font-size: 18px; border: none; padding: 0; }
+        .nav-btn { background-color: #5c4033; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.2s; }
+        .nav-btn:hover { background-color: #7c5a43; }
+
+        .main-layout { display: flex; width: 100%; justify-content: center; margin-top: 20px; }
+        .menu-side { width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; }
+
+        /* 戻るボタン */
+        .back-btn { position: absolute; top: 85px; left: 20px; background-color: #5c4033; color: white; border: none; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-weight: bold; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10; }
+        .back-btn.show { opacity: 1; visibility: visible; }
+
+        /* 丸いボタンのスタイル */
+        .category-container { display: flex; gap: 20px; justify-content: center; align-items: center; margin-top: 40px; transition: 0.5s ease; }
+        .category-container.minimized { margin-top: 10px; gap: 10px; }
+        .category-btn { width: 100px; height: 100px; border-radius: 50%; border: none; color: white; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 6px 12px rgba(0,0,0,0.2), inset 0 -6px 0 rgba(0,0,0,0.15); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-shadow: 1px 1px 2px rgba(0,0,0,0.4); }
+        
+        .btn-drink { background-color: #1E90FF; }
+        .btn-food { background-color: #F0E68C; color: #333; text-shadow: none; }
+        .btn-sweet { background-color: #DB7093; }
+        .category-btn:hover { transform: scale(1.1); }
+        .category-container.minimized .category-btn { width: 85px; height: 38px; border-radius: 20px; font-size: 13px; box-shadow: none; transform: none; }
+
+        /* メニュー表示 */
+        .menu-container { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 25px; width: 100%; }
+        .menu-item { border: 1px solid #ccc; background: white; padding: 12px; border-radius: 12px; width: 43%; text-align: center; box-shadow: 2px 2px 8px rgba(0,0,0,0.05); transform: translateY(30px); opacity: 0; transition: all 0.5s ease; }
+        .menu-item.show { transform: translateY(0); opacity: 1; }
+        .price { color: #b22222; font-weight: bold; margin: 5px 0; }
+        button.add-cart { background-color: #5c4033; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; font-size: 13px; }
+        
+        /* 下部未送信カートバー */
+        .footer-cart-bar { position: fixed; bottom: 0; left: 0; width: 100%; background-color: #2ed573; padding: 15px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: bold; box-shadow: 0 -5px 15px rgba(0,0,0,0.2); transform: translateY(100px); transition: 0.3s ease; z-index: 80; }
+        .footer-cart-bar.show { transform: translateY(0); }
+        .view-cart-btn { background-color: #5c4033; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px; text-decoration: none; }
+
+        /* 全体の注文履歴・お会計用の全画面表示（送信済みメニューの確認） */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #f8f5f0; z-index: 200; display: flex; flex-direction: column; align-items: center; padding: 20px; box-sizing: border-box; transform: translateY(-100%); transition: transform 0.4s ease-in-out; }
+        .modal-overlay.open { transform: translateY(0); }
+        
+        .modal-container { width: 100%; max-width: 500px; background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); box-sizing: border-box; display: flex; flex-direction: column; height: 90vh; }
+        .modal-container h2 { font-size: 20px; color: #5c4033; text-align: center; border-bottom: 2px dashed #5c4033; padding-bottom: 10px; margin-top: 0; }
+        
+        .modal-history-list { flex-grow: 1; overflow-y: auto; margin-bottom: 15px; }
+        .modal-history-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; }
+        .modal-total { font-size: 18px; font-weight: bold; color: #b22222; display: flex; justify-content: space-between; border-top: 2px solid #5c4033; padding-top: 12px; margin-bottom: 20px; }
+        
+        /* 履歴画面下部の3つのボタン */
+        .modal-btn-group { display: flex; gap: 10px; width: 100%; }
+        .m-btn { flex: 1; border: none; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; text-align: center; color: white; }
+        .m-btn-back { background-color: #888; }
+        .m-btn-pay { background-color: #b22222; }
+        .m-btn-call { background-color: #ffa502; }
+
+        /* 画面中央に出す二重確認ポップアップ */
+        .alert-popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 300; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.2s; }
+        .alert-popup-overlay.open { opacity: 1; visibility: visible; }
+        .alert-popup { background: white; padding: 25px; border-radius: 12px; width: 85%; max-width: 320px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .alert-popup p { font-size: 16px; font-weight: bold; color: #333; margin-top: 0; margin-bottom: 20px; }
+        .alert-btn-group { display: flex; gap: 15px; justify-content: center; }
+        .alert-btn { border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 90px; }
+        .alert-btn-back { background-color: #e0d8cc; color: #5c4033; }
+        .alert-btn-go { background-color: #5c4033; color: white; }
+
+        .hidden { display: none !important; }
